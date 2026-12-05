@@ -5,30 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Limine 10.3.0 — Cosmos</title>
 <style>
-
-  body { margin:0; min-height:100vh; color:#e8e8e8;
+  body { margin:0; min-height:100vh; color:#e8e8e8; overflow:hidden;
     font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    background:linear-gradient(180deg,#b35a1e 0%,#8a3d12 40%,#3a2a1c 70%,#141210 100%); }
-  main { min-height:100vh; display:flex; flex-direction:column; padding:18px 22px; box-sizing:border-box; }
-  h1 { margin:0; text-align:center; font-size:14px; font-weight:400; color:#54e0e0; }
-  .keys { margin-top:10px; text-align:center; color:#d8d8d8; }
-  .keys b { color:#3fe33f; font-weight:400; }
-  ul { list-style:none; margin:auto; padding:0; }
-  li { padding:0 10px; }
-  .sel { background:#e8e8e8; color:#000; }
+    background:#04060d; }
+  .glow { position:fixed; border-radius:50%; pointer-events:none; }
+  .glow.a { width:52vw; height:52vw; left:-12vw; top:-22vw;
+    background:radial-gradient(circle, rgba(96,72,148,.50) 0%, rgba(64,48,110,.22) 42%, transparent 70%); }
+  .glow.b { width:40vw; height:40vw; left:26vw; top:-18vw;
+    background:radial-gradient(circle, rgba(80,60,130,.38) 0%, rgba(52,40,96,.16) 45%, transparent 70%); }
+  .glow.c { width:34vw; height:34vw; left:44vw; top:-14vw;
+    background:radial-gradient(circle, rgba(70,54,112,.28) 0%, transparent 68%); }
+  main { position:relative; min-height:100vh; display:flex; flex-direction:column; padding:14px 22px; box-sizing:border-box; }
+  .keys { display:flex; justify-content:space-between; color:#d8d8d8; }
+  .keys b { color:#9fd8a8; font-weight:400; }
+  .tree { margin:auto; width:min(480px,80vw); transform:translateX(6vw); }
+  .tree .group { white-space:nowrap; }
+  .tree .child { white-space:nowrap; padding-left:22px; position:relative; }
+  .tree .child::before { content:"├─→"; position:absolute; left:2px; color:#c8c8c8; }
+  .tree .child.last::before { content:"└─→"; }
+  .sel { background:#e8e8e8; color:#000; padding:0 6px; }
   .count { color:#3fe33f; }
-
 </style>
 </head>
 <body>
+<div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
 <main>
-  <h1>Limine 10.3.0 (x86-64, UEFI)</h1>
-  <div class="keys"><b>ARROWS</b> Select&nbsp;&nbsp;<b>ENTER</b> Boot&nbsp;&nbsp;<b>E</b> Edit&nbsp;&nbsp;&nbsp;&nbsp;<b>S</b> Firmware Setup&nbsp;&nbsp;<b>B</b> Blank Entry</div>
-  <ul>
-    <li class="sel">→ Cosmos 0.1.0 "Aster"</li>
-    <li>  Cosmos 0.1.0 "Aster" (safe mode)</li>
-    <li>  Cosmos 0.1.0 "Aster" (rescue shell)</li>
-  </ul>
+  <div class="keys">
+    <div><b>ARROWS</b> Select&nbsp;&nbsp;<b>ENTER</b> Boot&nbsp;&nbsp;<b>E</b> Edit</div>
+    <div><b>B</b> Blank Entry</div>
+  </div>
+  <div class="tree">
+    <div class="group">[-] Cosmos</div>
+    <div class="child"><span class="sel">Cosmos 0.1.0 "Aster"</span></div>
+    <div class="child">Cosmos 0.1.0 "Aster" (safe mode)</div>
+    <div class="child last">Cosmos 0.1.0 "Aster" (rescue shell)</div>
+    <div class="group">[+] Snapshots</div>
+  </div>
   <div class="count">Booting automatically in 3, press any key to stop the countdown...</div>
 </main>
 </body>
