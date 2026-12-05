@@ -1,7 +1,7 @@
 {
   "id": "com.cosmos.bootloader.limine",
   "name": "Limine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "tool",
   "entry": "index.html",
   "permissions": [],
