@@ -1,0 +1,8 @@
+{
+  "bootloader": "limine",
+  "upstream": "Limine 10.3.0",
+  "repo": "https://github.com/Limine-Bootloader/Limine",
+  "screenshot": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Limine_bootloader_screenshot.png/960px-Limine_bootloader_screenshot.png",
+  "screenshot_page": "https://commons.wikimedia.org/wiki/File:Limine_bootloader_screenshot.png",
+  "description": "Version header, green key-help row, centered tree entry list over a wallpaper, countdown line at the bottom."
+}
